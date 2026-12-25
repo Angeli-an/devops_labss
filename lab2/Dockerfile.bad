@@ -1,0 +1,12 @@
+# Плохая практика 1: тег latest и полный (тяжёлый) образ
+FROM python:latest
+WORKDIR /app
+# Плохая практика 2: копируем всё сразу, любая правка кода сбрасывает кеш
+COPY . .
+# Плохая практика 3: лишние пакеты и неочищенный кеш apt
+RUN apt-get update && apt-get install -y vim curl
+RUN pip install -r backend/requirements.txt
+ENV HOST=0.0.0.0
+EXPOSE 8000
+# Плохая практика 4: пользователь не задан, всё работает от root
+CMD python backend/app.py
