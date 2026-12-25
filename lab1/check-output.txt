@@ -1,0 +1,32 @@
+== 1. редирект с HTTP
+HTTP/1.1 301 Moved Permanently
+Location: https://lab.test/
+== 2. балансировка
+X-Instance: backend-1
+X-Instance: backend-2
+X-Instance: backend-1
+X-Instance: backend-2
+== 3. alias /docs
+<h1>Документация из отдельной папки</h1>
+== 4. виртуальные хосты
+<h1>Это второй проект</h1>
+second.test/admin/ -> 404
+alien.test -> 000 (000 = соединение закрыто)
+== 5. своя 404
+код 404
+<h1>404: такой страницы тут нет</h1>
+== 6. /admin
+без пароля: 401
+с паролем: 200
+== 7. флуд
+  10 200
+  20 429
+== 8. гасим backend-1
+HTTP/1.1 200 OK
+X-Instance: backend-2
+HTTP/1.1 200 OK
+X-Instance: backend-2
+HTTP/1.1 200 OK
+X-Instance: backend-2
+HTTP/1.1 200 OK
+X-Instance: backend-2

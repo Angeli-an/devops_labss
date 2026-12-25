@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.DS_Store
+logs/
+nginx/certs/
+nginx/htpasswd
