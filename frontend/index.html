@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мои заметки</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; }
+  form { display: flex; gap: .5rem; }
+  input { flex: 1; padding: .6rem; font: inherit; }
+  button { padding: .6rem 1rem; font: inherit; }
+  li { padding: .4rem 0; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+  <h1>Мои заметки</h1>
+  <form id="form">
+    <input id="text" placeholder="Напиши что-нибудь" required>
+    <button>Сохранить</button>
+  </form>
+  <p id="status"></p>
+  <ul id="list"></ul>
+<script>
+const list = document.getElementById('list');
+const input = document.getElementById('text');
+const status = document.getElementById('status');
+
+async function load() {
+  const res = await fetch('/api/notes');
+  if (!res.ok) { status.textContent = 'Не удалось прочитать базу'; return; }
+  const notes = await res.json();
+  list.replaceChildren(...notes.map(n => {
+    const li = document.createElement('li');
+    li.textContent = n.text;
+    return li;
+  }));
+}
+
+document.getElementById('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const res = await fetch('/api/notes', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({text: input.value})
+  });
+  status.textContent = res.ok ? '' : 'Не удалось сохранить';
+  if (res.ok) input.value = '';
+  load();
+});
+
+load();
+</script>
+</body>
+</html>
